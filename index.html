@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edebiyat • ÖABT</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-room: #0f0c0a;
+      --mahogany-hi: #593621;
+      --mahogany-mid: #3a2113;
+      --mahogany-lo: #211209;
+      --bakelite: #1b1613;
+      --bakelite-deep: #110e0c;
+      --brass: #c99b49;
+      --brass-dim: rgba(201, 155, 73, 0.28);
+      --tungsten: #e9aa44;
+      --vellum: #ebe2d2;
+      --crimson: #c23b2d;
+      --phosphor: #63b884;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-room);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1rem 1.25rem;
+      overflow-x: hidden;
+      font-family: var(--font-display);
+      color: var(--vellum);
+      position: relative;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono-tech { font-family: var(--font-mono); }
+
+    /* ============================================================
+       VINTAGE GRAINY SCROLLING LITERARY PORTRAITS BACKGROUND
+       ============================================================ */
+    .literary-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5vh 0;
+      gap: 3vh;
+      background-color: #0e0b09;
+    }
+
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      will-change: transform;
+    }
+
+    .marquee-row.scroll-left {
+      animation: driftLeft 96s linear infinite;
+    }
+
+    .marquee-row.scroll-right {
+      animation: driftRight 112s linear infinite;
+    }
+
+    @keyframes driftLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes driftRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .portrait-frame {
+      width: 176px;
+      flex-shrink: 0;
+      padding: 9px 9px 14px;
+      background: linear-gradient(180deg, rgba(38, 30, 23, 0.72) 0%, rgba(20, 16, 12, 0.84) 100%);
+      border: 1px solid rgba(201, 155, 73, 0.2);
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      opacity: 0.84;
+    }
+
+    .portrait-frame:nth-child(odd) { transform: rotate(-1.1deg); }
+    .portrait-frame:nth-child(even) { transform: rotate(1.1deg); }
+
+    .portrait-photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 2px;
+      background: radial-gradient(circle at 50% 35%, #2b2118 0%, #140f0b 100%);
+      position: relative;
+    }
+
+    .portrait-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: sepia(0.58) grayscale(0.30) contrast(1.08) brightness(0.92);
+      display: block;
+    }
+
+    .portrait-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 22px rgba(10, 7, 5, 0.72);
+      pointer-events: none;
+    }
+
+    .portrait-caption {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: rgba(235, 226, 210, 0.86);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Warm Room Vignette over Scrolling Portraits */
+    .vintage-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 56% 58% at 50% 48%, rgba(16, 12, 9, 0.56) 0%, rgba(14, 11, 9, 0.44) 62%, rgba(10, 8, 6, 0.66) 100%),
+        radial-gradient(ellipse 75% 55% at 50% 36%, rgba(158, 100, 44, 0.14) 0%, transparent 72%);
+    }
+
+    /* Animated 35mm Vintage Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: -40px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.28;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E");
+      background-size: 210px 210px;
+      animation: grainShift 0.55s steps(2) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 6px); }
+      50% { transform: translate(6px, -8px); }
+      75% { transform: translate(-5px, -5px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-row.scroll-left,
+      .marquee-row.scroll-right,
+      .film-grain {
+        animation: none;
+      }
+    }
+
+    /* ============================================================
+       CLASSIC 1950s MAHOGANY TABLETOP RADIO CABINET (MODEL 54)
+       ============================================================ */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .radio-shell {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 28px 28px 16px 16px;
+      padding: 14px;
+      background:
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 214, 165, 0.025) 0px,
+          rgba(255, 214, 165, 0.025) 2px,
+          transparent 2px,
+          transparent 7px
+        ),
+        linear-gradient(155deg, #5c3721 0%, #3a2113 38%, #26140b 74%, #1a0d06 100%);
+      box-shadow:
+        0 38px 85px rgba(0, 0, 0, 0.88),
+        0 10px 26px rgba(0, 0, 0, 0.72),
+        inset 0 2px 2px rgba(255, 224, 180, 0.22),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(201, 155, 73, 0.34);
+      position: relative;
+    }
+
+    .radio-face {
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(180deg, #1d1815 0%, #161210 55%, #120f0d 100%);
+      border: 1px solid rgba(201, 155, 73, 0.26);
+      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.85);
+      padding: 16px 20px 14px;
+    }
+
+    .speaker-grille {
+      border-radius: 12px 12px 6px 6px;
+      background-color: #16120e;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(201, 155, 73, 0.08) 0px, rgba(201, 155, 73, 0.08) 1px, transparent 1px, transparent 5px),
+        repeating-linear-gradient(90deg, rgba(235, 226, 210, 0.055) 0px, rgba(235, 226, 210, 0.055) 1px, transparent 1px, transparent 5px),
+        radial-gradient(ellipse at center, rgba(64, 46, 28, 0.3) 0%, rgba(10, 8, 6, 0.9) 100%);
+      border: 1px solid rgba(201, 155, 73, 0.25);
+      box-shadow: inset 0 5px 18px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wood-louver {
+      height: 5px;
+      background: linear-gradient(180deg, #52321e 0%, #2c190e 65%, #160c06 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+      border-top: 1px solid rgba(255, 220, 175, 0.14);
+    }
+
+    .brass-badge {
+      background: linear-gradient(145deg, #43321e 0%, #241a0f 60%, #151009 100%);
+      border: 1px solid rgba(201, 155, 73, 0.52);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 232, 185, 0.24);
+    }
+
+    .dial-glass {
+      background: linear-gradient(180deg, #0b0908 0%, #120f0c 58%, #0a0807 100%);
+      border: 1.5px solid rgba(201, 155, 73, 0.36);
+      border-radius: 6px;
+      box-shadow:
+        inset 0 6px 24px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(235, 226, 210, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tube-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 88% 85% at 50% 55%, rgba(233, 170, 68, 0.22) 0%, rgba(180, 110, 35, 0.07) 56%, transparent 82%);
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dial-glass.lit .tube-glow { opacity: 1; }
+
+    .dial-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(168deg, rgba(255, 248, 235, 0.06) 0%, rgba(255, 248, 235, 0.015) 38%, transparent 39%);
+    }
+
+    .magic-eye {
+      background: #080a09;
+      border: 1px solid rgba(201, 155, 73, 0.28);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+    .magic-eye-bar {
+      background: linear-gradient(90deg, rgba(99, 184, 132, 0.25), #63b884, #a7f3c5);
+      box-shadow: 0 0 10px rgba(99, 184, 132, 0.7);
+      transition: width 0.14s ease-out, opacity 0.35s ease;
+    }
+
+    .knob-ring {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3d3126 0%, #1c1612 65%, #0e0b09 100%);
+      border: 1.5px solid rgba(201, 155, 73, 0.38);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.8),
+        inset 0 2px 3px rgba(255, 232, 190, 0.14);
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+    }
+    .knob-ring:active { cursor: grabbing; }
+
+    .knob-cap {
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 230, 190, 0.05) 0deg 6deg,
+          rgba(0, 0, 0, 0.22) 6deg 12deg
+        ),
+        radial-gradient(circle at 35% 32%, #322820 0%, #181310 62%, #0d0a08 100%);
+      border: 1px solid rgba(201, 155, 73, 0.32);
+      box-shadow: inset 0 1px 3px rgba(255, 230, 185, 0.18);
+    }
+
+    .knob-brass-core {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #e4c174 0%, #a87a32 58%, #5c3f14 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 245, 220, 0.55), 0 2px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    .knob-pointer {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 3px;
+      height: 15px;
+      margin-left: -1.5px;
+      border-radius: 2px;
+      background: #f3d58d;
+      box-shadow: 0 0 6px rgba(243, 213, 141, 0.7);
+    }
+
+    .station-bay {
+      background: linear-gradient(180deg, #0b0908 0%, #110e0c 100%);
+      border: 1px solid rgba(201, 155, 73, 0.3);
+      border-radius: 6px;
+      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(235, 226, 210, 0.06);
+      min-height: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .station-bay.lit {
+      border-color: rgba(233, 170, 68, 0.52);
+      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.9), inset 0 0 26px rgba(233, 170, 68, 0.1);
+    }
+
+    .radio-foot {
+      width: 58px;
+      height: 12px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, #21120a 0%, #100804 100%);
+      border: 1px solid rgba(201, 155, 73, 0.22);
+      border-top: none;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .vu-needle {
+      transform-origin: 50% 92%;
+      transition: transform 0.14s ease-out;
+    }
+
+    .freq-lit {
+      color: var(--tungsten);
+      text-shadow: 0 0 16px rgba(233, 170, 68, 0.45);
+    }
+    .freq-off { color: #4a4239; }
+
+    .btn-tune-open {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #d7aa60 0%, #996d2b 100%);
+      color: #16100a;
+      border: 1px solid #f0cb82;
+      box-shadow: 0 4px 14px rgba(201, 155, 73, 0.25);
+      text-decoration: none;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-tune-open:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Clean Vintage Station Selector Plate */
+    .station-plate {
+      background: linear-gradient(180deg, rgba(24, 19, 15, 0.9) 0%, rgba(15, 12, 10, 0.94) 100%);
+      border: 1px solid rgba(201, 155, 73, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 190, 0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    .station-row {
+      border: 1px solid rgba(201, 155, 73, 0.18);
+      background: rgba(12, 10, 8, 0.72);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .station-row:hover {
+      border-color: rgba(233, 170, 68, 0.62);
+      background: linear-gradient(145deg, rgba(44, 31, 20, 0.72), rgba(18, 14, 10, 0.9));
+      transform: translateY(-1px);
+    }
+    .station-row.active-station {
+      border-color: #e9aa44;
+      background: linear-gradient(145deg, rgba(52, 36, 22, 0.8), rgba(20, 15, 11, 0.92));
+      box-shadow: 0 0 18px rgba(233, 170, 68, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .portrait-frame { width: 132px; padding: 7px 7px 11px; }
+      .radio-face { padding: 16px 14px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLOW-SCROLLING VINTAGE TURKISH LITERATURE PORTRAITS BACKDROP -->
+  <div class="literary-backdrop" aria-hidden="true">
+    <div id="marqueeTop" class="marquee-row scroll-left"></div>
+    <div id="marqueeBottom" class="marquee-row scroll-right"></div>
+  </div>
+  <div class="vintage-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- MAIN VINTAGE RADIO STAGE -->
+  <main class="stage">
+    <div class="w-full flex flex-col items-center">
+      <div class="radio-shell">
+        <div class="radio-face space-y-3.5">
+
+          <!-- 1. UPPER SPEAKER GRILLE WITH WOODEN LOUVERS & ANALOG VU -->
+          <div class="speaker-grille px-5 py-3.5">
+            <div class="space-y-3.5 relative z-10">
+              <div class="wood-louver w-full rounded-full"></div>
+              <div class="flex items-center justify-between gap-4 py-1">
+                <div class="brass-badge px-3.5 py-1.5 rounded-xs">
+                  <span class="font-display text-base sm:text-lg font-semibold tracking-[0.22em] text-[#dfc07e]">EDEBİYAT • ÖABT</span>
+                </div>
+
+                <!-- Analog VU Needle Meter -->
+                <div class="w-24 h-12 rounded-xs bg-[#0c0a08] border border-[rgba(201,155,73,0.3)] relative overflow-hidden px-1.5 pt-1" aria-hidden="true">
+                  <svg viewBox="0 0 120 56" class="w-full h-full">
+                    <path d="M 14 48 A 48 48 0 0 1 106 48" fill="none" stroke="rgba(201,155,73,0.34)" stroke-width="1.4" />
+                    <path d="M 80 18 A 48 48 0 0 1 106 48" fill="none" stroke="rgba(194,59,45,0.75)" stroke-width="2" />
+                    <g id="vuNeedle" class="vu-needle" style="transform: rotate(-42deg);">
+                      <line x1="60" y1="52" x2="60" y2="10" stroke="#e9aa44" stroke-width="1.6" stroke-linecap="round" />
+                    </g>
+                    <circle cx="60" cy="52" r="4" fill="#c99b49" />
+                  </svg>
+                </div>
+              </div>
+              <div class="wood-louver w-full rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- 2. ILLUMINATED GLASS SLIDE-RULE FREQUENCY DIAL -->
+          <div id="dialWindow" class="dial-glass px-5 py-4">
+            <div class="tube-glow"></div>
+
+            <div class="relative z-10 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="magic-eye w-24 sm:w-28 h-3.5 rounded-xs flex items-center justify-between px-1 overflow-hidden" aria-hidden="true">
+                    <div id="eyeLeft" class="magic-eye-bar h-2 rounded-xs" style="width: 12%; opacity: 0.14;"></div>
+                    <div id="eyeRight" class="magic-eye-bar h-2 rounded-xs" style="width: 12%; opacity: 0.14;"></div>
+                  </div>
+                  <span id="signalTag" class="font-mono-tech text-[10px] tracking-[0.16em] text-[#6d6152]">KAPALI</span>
+                </div>
+
+                <div class="flex items-baseline gap-1.5">
+                  <span id="freqDisplay" class="font-mono-tech text-2xl sm:text-3xl font-semibold tracking-tight freq-off transition-all duration-500">91.0</span>
+                  <span class="font-mono-tech text-[11px] text-[#8d7d67]">MHz</span>
+                </div>
+              </div>
+
+              <div class="pt-1 pb-2">
+                <div id="stationDots" class="relative h-3.5 mb-0.5"></div>
+                <div class="relative h-8 border-y border-[rgba(201,155,73,0.24)] flex items-center justify-between px-1 font-mono-tech text-[10px] text-[#b49f7e]/75">
+                  <span>88</span><span>90</span><span>92</span><span>94</span><span>96</span><span>98</span><span>100</span><span>102</span><span>104</span><span>106</span><span>108</span>
+                  <div id="dialNeedle" class="absolute -top-1.5 -bottom-1.5 w-[2px] bg-[#c23b2d] shadow-[0_0_10px_rgba(194,59,45,0.9)]" style="left: 15%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. TACTILE ROUND ROTARY KNOBS DECK -->
+          <div class="flex items-center justify-around py-1">
+            <!-- Left Knob: GÜÇ & SES -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="flex items-center gap-1.5">
+                <span id="powerLed" class="w-2 h-2 rounded-full bg-[#443b33] transition-all"></span>
+                <span id="powerLabel" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#8f7f69]">GÜÇ · SES</span>
+              </div>
+              <div
+                id="volKnob"
+                role="slider"
+                tabindex="0"
+                aria-label="Güç ve Ses Düğmesi"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="85"
+                class="knob-ring w-20 h-20 sm:w-24 sm:h-24"
+                title="Tıkla: Aç/Kapat · Çevir: Ses"
+              >
+                <div id="volKnobRotator" class="knob-cap" style="transform: rotate(-135deg);">
+                  <div class="knob-brass-core"></div>
+                  <div class="knob-pointer"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Brass Divider Emblem -->
+            <div class="flex flex-col items-center gap-1.5 opacity-80">
+              <div class="w-px h-8 bg-gradient-to-b from-transparent via-[rgba(201,155,73,0.45)] to-transparent"></div>
+              <span class="font-mono-tech text-[9px] tracking-[0.25em] text-[#8f7f69]">FM</span>
+              <div class="w-px h-8 bg-gradient-to-b from-transparent via-[rgba(201,155,73,0.45)] to-transparent"></div>
+            </div>
+
+            <!-- Right Knob: FREKANS -->
+            <div class="flex flex-col items-center gap-2">
+              <span class="font-mono-tech text-[10px] tracking-[0.2em] text-[#c99b49]">FREKANS</span>
+              <div
+                id="tuneKnob"
+                role="slider"
+                tabindex="0"
+                aria-label="Frekans Çevirme Düğmesi"
+                aria-valuemin="88.0"
+                aria-valuemax="108.0"
+                aria-valuenow="91.0"
+                class="knob-ring w-24 h-24 sm:w-28 sm:h-28"
+                title="Frekans aramak için çevir veya ok tuşlarını kullan"
+              >
+                <div id="tuneKnobRotator" class="knob-cap" style="transform: rotate(-98deg);">
+                  <div class="knob-brass-core"></div>
+                  <div class="knob-pointer"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. LOWER RECESSED STATION COMPARTMENT -->
+          <div id="stationBay" class="station-bay px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+            <div class="min-w-0">
+              <div id="stationBayText" class="font-display text-xl sm:text-2xl font-semibold tracking-wide text-[#5a5045] transition-all duration-300 truncate">
+                Radyoyu açın veya aşağıdan yayın seçin
+              </div>
+            </div>
+            <a id="stationOpenBtn" class="btn-tune-open shrink-0 hidden">
+              Yayına Geç →
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Vintage Cabinet Feet -->
+      <div class="w-full max-w-[540px] flex items-center justify-between px-4">
+        <div class="radio-foot"></div>
+        <div class="radio-foot"></div>
+      </div>
+    </div>
+
+    <!-- CLEAN STATION SELECTOR PLATE -->
+    <section class="station-plate w-full px-4 py-3 space-y-2" aria-label="Yayın Bantları">
+      <div id="stationList" class="flex flex-col gap-2"></div>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. TURKISH LITERATURE ARCHIVAL PORTRAITS (SCROLLING BACKDROP)
+       ============================================================ */
+    const LITERARY_FIGURES = [
+      {
+        name: 'Yahya Kemal Beyatlı',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/8/88/Yahya_Kemal_%28Beyatl%C4%B1%29.jpg'
+      },
+      {
+        name: 'Ahmet Hamdi Tanpınar',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/d/d8/Ahmet_hamdi_tanpinar.jpg'
+      },
+      {
+        name: 'Tevfik Fikret',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/1920_08_26_Serveti_Funun_Tevfik_Fikret.jpg'
+      },
+      {
+        name: 'Halide Edib Adıvar',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Halide_Edib_Ad%C4%B1var.jpg'
+      },
+      {
+        name: 'Ömer Seyfettin',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/%C3%96mer_Seyfettin_Portresi.jpg'
+      },
+      {
+        name: 'Namık Kemal',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Nam%C4%B1k_Kemal-7.2.jpg'
+      },
+      {
+        name: 'Mehmet Âkif Ersoy',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/1/13/Mehmet_akif.jpg'
+      },
+      {
+        name: 'Sabahattin Ali',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Sabahattin_Ali%2C_date_and_location_unknown.jpg'
+      },
+      {
+        name: 'Reşat Nuri Güntekin',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/c/c6/Re%C5%9Fat_Nuri_G%C3%BCntekin.jpg'
+      }
+    ];
+
+    function buildMarqueeRow(container, items) {
+      // Duplicate list twice for seamless infinite CSS scroll
+      const doubled = items.concat(items);
+      container.innerHTML = '';
+      doubled.forEach((person) => {
+        const frame = document.createElement('figure');
+        frame.className = 'portrait-frame m-0';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'portrait-photo-wrap';
+
+        const img = document.createElement('img');
+        img.src = person.img;
+        img.alt = person.name;
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+        });
+
+        wrap.appendChild(img);
+
+        const cap = document.createElement('figcaption');
+        cap.className = 'portrait-caption';
+        cap.textContent = person.name;
+
+        frame.appendChild(wrap);
+        frame.appendChild(cap);
+        container.appendChild(frame);
+      });
+    }
+
+    buildMarqueeRow(document.getElementById('marqueeTop'), LITERARY_FIGURES);
+    buildMarqueeRow(
+      document.getElementById('marqueeBottom'),
+      LITERARY_FIGURES.slice(4).concat(LITERARY_FIGURES.slice(0, 4))
+    );
+
+    /* ============================================================
+       2. RADIO BANDS (ZERO-CONFIG RELATIVE LINKS + GITHUB AUTO-SCAN)
+       ============================================================ */
+    let STATIONS = [
+      {
+        id: 'b1',
+        freq: 91.0,
+        title: 'Halk & Dîvân Edebiyatı',
+        file: './oabt_radyo_1_halk_divan.html'
+      },
+      {
+        id: 'b2',
+        freq: 98.0,
+        title: 'Tanzimat’tan Millî Edebiyat’a',
+        file: './oabt_radyo_2_tanzimat_milli.html'
+      },
+      {
+        id: 'b3',
+        freq: 105.0,
+        title: 'Cumhuriyet Dönemi',
+        file: './oabt_radyo_3_cumhuriyet.html'
+      }
+    ];
+
+    const KNOWN_LABELS = {
+      'oabt_radyo_1_halk_divan.html': 'Halk & Dîvân Edebiyatı',
+      'oabt_radyo_2_tanzimat_milli.html': 'Tanzimat’tan Millî Edebiyat’a',
+      'oabt_radyo_3_cumhuriyet.html': 'Cumhuriyet Dönemi'
+    };
+
+    function prettifyFilename(filename) {
+      if (KNOWN_LABELS[filename]) return KNOWN_LABELS[filename];
+      return filename
+        .replace(/\.html?$/i, '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toLocaleUpperCase('tr-TR'));
+    }
+
+    // Automatically detects any radio .html files uploaded alongside index.html on GitHub Pages
+    async function discoverGitHubRadios() {
+      try {
+        const host = window.location.hostname || '';
+        if (!host.endsWith('.github.io')) return;
+        const owner = host.split('.')[0];
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        if (!owner) return;
+
+        let repo = `${owner}.github.io`;
+        let dirParts = [];
+        if (parts.length > 0 && !parts[0].endsWith('.html')) {
+          repo = parts[0];
+          dirParts = parts.slice(1);
+        } else {
+          dirParts = parts.slice();
+        }
+        if (dirParts.length > 0 && dirParts[dirParts.length - 1].endsWith('.html')) {
+          dirParts.pop();
+        }
+        const dirPath = dirParts.join('/');
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${dirPath}`;
+        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        const htmlFiles = files
+          .filter((f) => f && f.type === 'file' && /\.html?$/i.test(f.name) && f.name.toLowerCase() !== 'index.html')
+          .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+        if (htmlFiles.length === 0) return;
+
+        const step = htmlFiles.length > 1 ? 14.0 / (htmlFiles.length - 1) : 0;
+        STATIONS = htmlFiles.map((f, idx) => ({
+          id: `gh_${idx + 1}`,
+          freq: Math.round((91.0 + idx * step) * 10) / 10,
+          title: prettifyFilename(f.name),
+          file: `./${encodeURI(f.name)}`
+        }));
+
+        renderStationDots();
+        renderStationList(activeStationId);
+        updateRadio();
+      } catch (_) {
+        // Silently keep built-in relative links
+      }
+    }
+
+    /* ============================================================
+       3. MODEL 54 ANALOG TUNER & WEB AUDIO STATIC ENGINE
+       ============================================================ */
+    const MIN_FREQ = 88.0;
+    const MAX_FREQ = 108.0;
+    const LOCK_RADIUS = 0.7;
+
+    let isPowerOn = false;
+    let currentFreq = 91.0;
+    let masterVolume = 0.82;
+    let knobVisualAngle = -98;
+    let meterTimer = null;
+    let activeStationId = null;
+
+    let audioCtx = null;
+    let staticGain = null;
+    let staticFilter = null;
+    let tuneBurstGain = null;
+
+    const dialWindow = document.getElementById('dialWindow');
+    const freqDisplay = document.getElementById('freqDisplay');
+    const signalTag = document.getElementById('signalTag');
+    const dialNeedle = document.getElementById('dialNeedle');
+    const stationDots = document.getElementById('stationDots');
+    const eyeLeft = document.getElementById('eyeLeft');
+    const eyeRight = document.getElementById('eyeRight');
+    const vuNeedle = document.getElementById('vuNeedle');
+    const powerLed = document.getElementById('powerLed');
+    const powerLabel = document.getElementById('powerLabel');
+    const volKnob = document.getElementById('volKnob');
+    const volKnobRotator = document.getElementById('volKnobRotator');
+    const tuneKnob = document.getElementById('tuneKnob');
+    const tuneKnobRotator = document.getElementById('tuneKnobRotator');
+    const stationBay = document.getElementById('stationBay');
+    const stationBayText = document.getElementById('stationBayText');
+    const stationOpenBtn = document.getElementById('stationOpenBtn');
+    const stationList = document.getElementById('stationList');
+
+    function initStaticNoise() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+
+      const bufferSize = audioCtx.sampleRate * 3;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        const crackle = Math.random() < 0.0022 ? (Math.random() * 2 - 1) * 0.5 : 0;
+        data[i] = ((white * 0.34) + (b0 + b1 + b2) * 0.64 + crackle) * 0.24;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      staticFilter = audioCtx.createBiquadFilter();
+      staticFilter.type = 'bandpass';
+      staticFilter.frequency.value = 1800;
+      staticFilter.Q.value = 0.7;
+
+      staticGain = audioCtx.createGain();
+      staticGain.gain.value = 0;
+
+      const burstFilter = audioCtx.createBiquadFilter();
+      burstFilter.type = 'bandpass';
+      burstFilter.frequency.value = 2500;
+      burstFilter.Q.value = 1.1;
+
+      tuneBurstGain = audioCtx.createGain();
+      tuneBurstGain.gain.value = 0;
+
+      noise.connect(staticFilter);
+      staticFilter.connect(staticGain);
+      staticGain.connect(audioCtx.destination);
+
+      noise.connect(burstFilter);
+      burstFilter.connect(tuneBurstGain);
+      tuneBurstGain.connect(audioCtx.destination);
+
+      noise.start();
+    }
+
+    function triggerTuningHiss() {
+      if (!isPowerOn || !audioCtx || !tuneBurstGain) return;
+      const now = audioCtx.currentTime;
+      if (staticFilter) {
+        staticFilter.frequency.setValueAtTime(1400 + Math.random() * 1400, now);
+      }
+      tuneBurstGain.gain.cancelScheduledValues(now);
+      tuneBurstGain.gain.setValueAtTime(Math.min(0.32, masterVolume * 0.24), now);
+      tuneBurstGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    }
+
+    function getNearestStation(freq) {
+      let best = null;
+      let minDist = Infinity;
+      for (const st of STATIONS) {
+        const d = Math.abs(freq - st.freq);
+        if (d < minDist) {
+          minDist = d;
+          best = st;
+        }
+      }
+      const strength = minDist <= LOCK_RADIUS ? Math.max(0, 1 - (minDist / LOCK_RADIUS) * 0.88) : 0;
+      return { station: best, dist: minDist, strength };
+    }
+
+    function renderStationDots() {
+      stationDots.innerHTML = '';
+      STATIONS.forEach((st) => {
+        const pct = ((st.freq - MIN_FREQ) / (MAX_FREQ - MIN_FREQ)) * 100;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.style.left = `calc(${pct.toFixed(2)}% - 4px)`;
+        dot.title = `${st.freq.toFixed(1)} MHz · ${st.title}`;
+        dot.setAttribute('aria-label', `${st.freq.toFixed(1)} MHz ${st.title}`);
+        dot.className = 'absolute top-1 w-[8px] h-[8px] rounded-full bg-[#e9aa44] shadow-[0_0_8px_rgba(233,170,68,0.85)] cursor-pointer border-0 p-0 hover:scale-125 transition-transform';
+        dot.addEventListener('click', () => tuneToStation(st));
+        stationDots.appendChild(dot);
+      });
+    }
+
+    function tuneToStation(st) {
+      if (!isPowerOn) setPower(true);
+      currentFreq = st.freq;
+      knobVisualAngle = -140 + ((currentFreq - MIN_FREQ) / (MAX_FREQ - MIN_FREQ)) * 280;
+      triggerTuningHiss();
+      updateRadio();
+    }
+
+    function renderStationList(currentId) {
+      stationList.innerHTML = '';
+      STATIONS.forEach((st) => {
+        const isCurrent = isPowerOn && currentId === st.id;
+        const row = document.createElement('div');
+        row.className = `station-row rounded-md px-3.5 py-2.5 flex items-center justify-between gap-3 ${isCurrent ? 'active-station' : ''}`;
+
+        const infoBtn = document.createElement('button');
+        infoBtn.type = 'button';
+        infoBtn.className = 'min-w-0 flex-1 text-left bg-transparent border-0 p-0 cursor-pointer flex items-baseline gap-3';
+        infoBtn.innerHTML = `
+          <span class="font-mono-tech text-xs font-semibold text-[#e9aa44] shrink-0">${st.freq.toFixed(1)} MHz</span>
+          <span class="font-display text-lg sm:text-xl font-semibold text-[#efe3cc] truncate">${st.title}</span>
+        `;
+        infoBtn.addEventListener('click', () => tuneToStation(st));
+
+        const openLink = document.createElement('a');
+        openLink.href = st.file;
+        openLink.className = 'btn-tune-open shrink-0';
+        openLink.textContent = 'Dinle →';
+
+        row.appendChild(infoBtn);
+        row.appendChild(openLink);
+        stationList.appendChild(row);
+      });
+    }
+
+    function updateRadio() {
+      const effectiveVol = isPowerOn ? masterVolume : 0;
+      const { station, strength } = getNearestStation(currentFreq);
+      const lockedStation = (isPowerOn && station && strength > 0.25) ? station : null;
+
+      if (staticGain && audioCtx) {
+        const staticLevel = isPowerOn ? effectiveVol * (0.015 + (1 - strength) * 0.14) : 0;
+        staticGain.gain.setTargetAtTime(staticLevel, audioCtx.currentTime, 0.05);
+      }
+
+      // Dial & Knobs
+      freqDisplay.textContent = currentFreq.toFixed(1);
+      const pct = ((currentFreq - MIN_FREQ) / (MAX_FREQ - MIN_FREQ)) * 100;
+      dialNeedle.style.left = `calc(${pct.toFixed(2)}% - 1px)`;
+      tuneKnob.setAttribute('aria-valuenow', currentFreq.toFixed(1));
+      tuneKnobRotator.style.transform = `rotate(${knobVisualAngle.toFixed(1)}deg)`;
+
+      const volAngle = isPowerOn ? (-110 + masterVolume * 245) : -135;
+      volKnobRotator.style.transform = `rotate(${volAngle.toFixed(1)}deg)`;
+      volKnob.setAttribute('aria-valuenow', isPowerOn ? String(Math.round(masterVolume * 100)) : '0');
+
+      // Magic Eye & Signal Tag
+      if (isPowerOn) {
+        const w = 14 + Math.round(strength * 36);
+        eyeLeft.style.width = `${w}%`;
+        eyeRight.style.width = `${w}%`;
+        eyeLeft.style.opacity = String(0.28 + strength * 0.72);
+        eyeRight.style.opacity = String(0.28 + strength * 0.72);
+        if (strength >= 0.55) {
+          signalTag.textContent = 'YAYIN HAZIR';
+          signalTag.style.color = '#63b884';
+        } else if (strength > 0) {
+          signalTag.textContent = 'ZAYIF SİNYAL';
+          signalTag.style.color = '#e9aa44';
+        } else {
+          signalTag.textContent = 'HIŞIRTI';
+          signalTag.style.color = '#8d7d67';
+        }
+      } else {
+        eyeLeft.style.width = '12%';
+        eyeRight.style.width = '12%';
+        eyeLeft.style.opacity = '0.14';
+        eyeRight.style.opacity = '0.14';
+        signalTag.textContent = 'KAPALI';
+        signalTag.style.color = '#6d6152';
+      }
+
+      // Lower Recessed Station Bay
+      if (lockedStation) {
+        stationBay.classList.add('lit');
+        stationBayText.textContent = `${lockedStation.freq.toFixed(1)} MHz · ${lockedStation.title}`;
+        stationBayText.style.color = '#efe3cc';
+        stationBayText.style.textShadow = '0 0 14px rgba(233, 170, 68, 0.35)';
+        stationOpenBtn.href = lockedStation.file;
+        stationOpenBtn.classList.remove('hidden');
+      } else if (isPowerOn) {
+        stationBay.classList.remove('lit');
+        stationBayText.textContent = '— Hışırtı —';
+        stationBayText.style.color = '#7a6d5d';
+        stationBayText.style.textShadow = 'none';
+        stationOpenBtn.classList.add('hidden');
+      } else {
+        stationBay.classList.remove('lit');
+        stationBayText.textContent = 'Radyoyu açın veya aşağıdan yayın seçin';
+        stationBayText.style.color = '#5a5045';
+        stationBayText.style.textShadow = 'none';
+        stationOpenBtn.classList.add('hidden');
+      }
+
+      const nextActiveId = lockedStation ? lockedStation.id : null;
+      if (nextActiveId !== activeStationId) {
+        activeStationId = nextActiveId;
+        renderStationList(activeStationId);
+      }
+    }
+
+    function setPower(nextOn) {
+      isPowerOn = nextOn;
+      if (isPowerOn) {
+        initStaticNoise();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        dialWindow.classList.add('lit');
+        freqDisplay.classList.remove('freq-off');
+        freqDisplay.classList.add('freq-lit');
+        powerLed.style.backgroundColor = '#e9aa44';
+        powerLed.style.boxShadow = '0 0 10px rgba(233,170,68,0.9)';
+        powerLabel.style.color = '#e9aa44';
+        if (!meterTimer) {
+          meterTimer = setInterval(() => {
+            const { strength } = getNearestStation(currentFreq);
+            if (!isPowerOn || masterVolume <= 0.01) {
+              vuNeedle.style.transform = 'rotate(-42deg)';
+            } else if (strength > 0.25) {
+              const deg = -16 + Math.random() * 52 * masterVolume;
+              vuNeedle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+            } else {
+              const deg = -34 + Math.random() * 14 * masterVolume;
+              vuNeedle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+            }
+          }, 150);
+        }
+      } else {
+        dialWindow.classList.remove('lit');
+        freqDisplay.classList.remove('freq-lit');
+        freqDisplay.classList.add('freq-off');
+        powerLed.style.backgroundColor = '#443b33';
+        powerLed.style.boxShadow = 'none';
+        powerLabel.style.color = '#8f7f69';
+        vuNeedle.style.transform = 'rotate(-42deg)';
+      }
+      renderStationList(activeStationId);
+      updateRadio();
+    }
+
+    function adjustFrequency(deltaMhz) {
+      const prev = currentFreq;
+      currentFreq = Math.max(MIN_FREQ, Math.min(MAX_FREQ, Math.round((currentFreq + deltaMhz) * 10) / 10));
+      const actualDelta = currentFreq - prev;
+      if (actualDelta !== 0) {
+        knobVisualAngle += actualDelta * 26;
+        triggerTuningHiss();
+      }
+      updateRadio();
+    }
+
+    // Rotary Knob Drag: FREKANS
+    (function setupTuneKnob() {
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let accumPx = 0;
+
+      function onDown(e) {
+        dragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        lastX = pt.clientX;
+        lastY = pt.clientY;
+        accumPx = 0;
+        if (!isPowerOn) setPower(true);
+        e.preventDefault();
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - lastX;
+        const dy = lastY - pt.clientY;
+        lastX = pt.clientX;
+        lastY = pt.clientY;
+        accumPx += (dx + dy);
+        if (Math.abs(accumPx) >= 6) {
+          const steps = Math.trunc(accumPx / 6);
+          accumPx -= steps * 6;
+          adjustFrequency(steps * 0.1);
+        }
+      }
+
+      function onUp() { dragging = false; }
+
+      tuneKnob.addEventListener('mousedown', onDown);
+      tuneKnob.addEventListener('touchstart', onDown, { passive: false });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchend', onUp);
+
+      tuneKnob.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (!isPowerOn) setPower(true);
+        adjustFrequency(e.deltaY < 0 ? 0.1 : -0.1);
+      }, { passive: false });
+
+      tuneKnob.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isPowerOn) setPower(true);
+          adjustFrequency(0.1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!isPowerOn) setPower(true);
+          adjustFrequency(-0.1);
+        }
+      });
+    })();
+
+    // Rotary Knob Drag: GÜÇ & SES
+    (function setupVolKnob() {
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastY = 0;
+
+      function onDown(e) {
+        dragging = true;
+        moved = false;
+        const pt = e.touches ? e.touches[0] : e;
+        startX = lastX = pt.clientX;
+        startY = lastY = pt.clientY;
+        e.preventDefault();
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const totalDist = Math.hypot(pt.clientX - startX, pt.clientY - startY);
+        if (totalDist > 5) moved = true;
+        const delta = (pt.clientX - lastX) + (lastY - pt.clientY);
+        lastX = pt.clientX;
+        lastY = pt.clientY;
+        if (moved) {
+          if (!isPowerOn && delta > 0) setPower(true);
+          masterVolume = Math.max(0, Math.min(1, masterVolume + delta * 0.006));
+          if (masterVolume <= 0.01 && isPowerOn) {
+            setPower(false);
+          } else {
+            updateRadio();
+          }
+        }
+      }
+
+      function onUp() {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          if (!isPowerOn && masterVolume < 0.2) masterVolume = 0.82;
+          setPower(!isPowerOn);
+        }
+      }
+
+      volKnob.addEventListener('mousedown', onDown);
+      volKnob.addEventListener('touchstart', onDown, { passive: false });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchend', onUp);
+
+      volKnob.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (!isPowerOn && e.deltaY < 0) setPower(true);
+        masterVolume = Math.max(0, Math.min(1, masterVolume + (e.deltaY < 0 ? 0.05 : -0.05)));
+        updateRadio();
+      }, { passive: false });
+
+      volKnob.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (!isPowerOn && masterVolume < 0.2) masterVolume = 0.82;
+          setPower(!isPowerOn);
+        }
+      });
+    })();
+
+    // Global Arrow Key Tuning
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement === tuneKnob || document.activeElement === volKnob) return;
+      if (e.key === 'ArrowRight') {
+        if (!isPowerOn) setPower(true);
+        adjustFrequency(0.1);
+      } else if (e.key === 'ArrowLeft') {
+        if (!isPowerOn) setPower(true);
+        adjustFrequency(-0.1);
+      }
+    });
+
+    renderStationDots();
+    renderStationList(null);
+    updateRadio();
+    discoverGitHubRadios();
+  </script>
+</body>
+</html>
